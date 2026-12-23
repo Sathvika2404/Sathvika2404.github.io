@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pending %}
+{% set p = project %}
+{% block content %}
+<article class="case-study">
+  <header class="cs-head">
+    <div class="container">
+      <p class="eyebrow"><a href="/projects/">Projects</a> <span aria-hidden="true">/</span> {{ p.domain }}
+        {% if p.status == 'review' %}<span class="badge badge-pending">In review: not yet public</span>{% endif %}</p>
+      <h1>{{ p.title }}</h1>
+      <p class="lead">{{ p.summary }}</p>
+      <ul class="tags" aria-label="Tools">{% for t in p.tools %}<li>{{ t }}</li>{% endfor %}</ul>
+      <p class="cs-links">
+        {% if p.repo %}<a class="btn btn-primary" href="{{ p.repo }}" rel="noopener" target="_blank">View code on GitHub<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}
+        <a class="btn btn-secondary" href="#findings">Jump to findings</a>
+      </p>
+      {% if p.kpis %}
+      <dl class="kpi-grid">
+        {% for k in p.kpis %}
+        <div class="kpi">
+          <dt>{{ k.label }}</dt>
+          <dd><span class="kpi-value">{{ k.value }}</span>{% if k.context %}<span class="kpi-context">{{ k.context }}</span>{% endif %}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container cs-layout">
+    {% if p.toc %}
+    <nav class="cs-toc" aria-label="On this page">
+      <p class="cs-toc-title">On this page</p>
+      <ol>
+        {% for t in p.toc %}<li><a href="#{{ t.id }}">{{ t.name }}</a></li>{% endfor %}
+      </ol>
+    </nav>
+    {% endif %}
+    <div class="cs-body prose">
+      {{ p.body_html | safe }}
+
+      {% if p.status_table %}
+      <h2 id="project-status">Project status</h2>
+      <div class="table-wrap">
+        <table class="status-table">
+          <thead><tr><th scope="col">Stage</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {% for row in p.status_table %}
+            <tr><th scope="row">{{ row.stage }}</th><td><span class="status-dot status-{{ row.state }}" aria-hidden="true"></span>{{ row.text }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+
+      <p class="cs-footer-nav"><a href="/projects/">← All projects</a></p>
+    </div>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,27 @@
+{# One chart: an accessible SVG drawn by site.js from the embedded JSON, with a data table that works without JavaScript. #}
+{% set spec = chart.spec %}
+{% macro fmt(v) -%}
+{%- if v is none -%}—
+{%- elif spec.format == 'usd_m' -%}{{ ('−' if v < 0 else '') }}${{ '%.2f' | format((v | abs) / 1000000) }}M
+{%- elif spec.format == 'pct' -%}{{ '%.1f' | format(v * 100) }}%
+{%- else -%}{{ '{:,.2f}'.format(v) }}
+{%- endif -%}
+{%- endmacro %}
+<figure class="chart" id="chart-{{ chart.id }}">
+  <figcaption class="chart-title">{{ chart.title or spec.title }}</figcaption>
+  <div class="chart-canvas" data-chart='{{ chart.json }}' role="img" aria-label="{{ chart.alt }}"></div>
+  {% if chart.note %}<p class="chart-note">{{ chart.note }}</p>{% endif %}
+  <details class="chart-data">
+    <summary>View data table</summary>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">{{ chart.label_header or '' }}</th>{% for s in spec.series %}<th scope="col">{{ s.name }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for label in spec.labels %}{% set i = loop.index0 %}
+          <tr><th scope="row">{{ label }}</th>{% for s in spec.series %}<td>{{ fmt(s['values'][i]) }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>

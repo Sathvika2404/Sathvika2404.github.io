@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pending %}
+{% block content %}
+<section class="page-head">
+  <div class="container narrow">
+    <h1>About</h1>
+    {% for para in site.about %}<p class="{{ 'lead' if loop.first else '' }}">{{ para }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="section" id="experience" aria-labelledby="exp-h">
+  <div class="container narrow">
+    <h2 id="exp-h">Experience</h2>
+    {% for e in site.experience %}
+    <article class="role">
+      <header class="role-head">
+        <h3>{{ e.title }}</h3>
+        <p class="role-meta">{{ e.org }} · {{ e.location }} · <span class="muted">{{ e.dates }}</span></p>
+      </header>
+      {% if e.bullets %}
+      <ul class="bullets">
+        {% for b in e.bullets %}<li>{{ b.text }} {{ pending(b) }}</li>{% endfor %}
+      </ul>
+      {% elif e.pending_note and not release %}
+      <p class="muted small"><span class="badge badge-pending">Pending</span> {{ e.pending_note }}</p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt" id="skills" aria-labelledby="skills-h">
+  <div class="container narrow">
+    <h2 id="skills-h">Skills</h2>
+    <p class="muted">Grouped by area. Where a skill is demonstrated in a published case study, it links to that evidence.</p>
+    <div class="skills-grid">
+      {% for g in site.skills %}
+      <div class="skill-group">
+        <h3>{{ g.group }}</h3>
+        <ul>
+          {% for s in g['items'] %}
+          {% set ev = s.evidence | select("in", published_slugs) | list %}
+          <li>{{ s.name }}{% if ev %} — {% for slug in ev %}<a href="/projects/{{ slug }}/">see project</a>{% endfor %}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education" aria-labelledby="edu-h">
+  <div class="container narrow">
+    <h2 id="edu-h">Education &amp; certification</h2>
+    {% for ed in site.education %}
+    <p class="edu"><strong>{{ ed.degree }}</strong><br>{{ ed.school }} · {{ ed.dates }}</p>
+    {% endfor %}
+    {% for c in site.certifications %}
+    <p class="edu"><strong>{{ c.name }}</strong><br>{{ c.issuer }}</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

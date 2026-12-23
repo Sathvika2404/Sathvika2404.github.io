@@ -1,0 +1,105 @@
+{% from "_macros.html" import pending %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set full_title = (title ~ " · " ~ site.person.name) if title else (site.person.name ~ " — " ~ site.person.headline) %}
+<title>{{ full_title }}</title>
+<meta name="description" content="{{ (project.summary if project is defined else site.person.description) | trim }}">
+<link rel="canonical" href="{{ site.base_url }}{{ path }}">
+{% if not release %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:type" content="{{ 'article' if page == 'project' else 'website' }}">
+<meta property="og:title" content="{{ full_title }}">
+<meta property="og:description" content="{{ (project.summary if project is defined else site.person.description) | trim }}">
+<meta property="og:url" content="{{ site.base_url }}{{ path }}">
+{% if project is defined and (project.og_image or project.thumbnail) %}<meta property="og:image" content="{{ site.base_url }}/{{ project.og_image or project.thumbnail }}">{% endif %}
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<script>
+  // Set theme before first paint to avoid a flash of the wrong theme.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = "light"; }
+  })();
+</script>
+<link rel="stylesheet" href="/static/css/site.css">
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": site.person.name,
+  "jobTitle": site.person.headline,
+  "address": {"@type": "PostalAddress", "addressLocality": "Milwaukee", "addressRegion": "WI", "addressCountry": "US"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Wisconsin–Milwaukee"},
+  "url": site.base_url,
+  "sameAs": site.links | selectattr("kind", "in", ["linkedin", "github"]) | map(attribute="url") | list
+} | tojson }}
+</script>
+{% block head %}{% endblock %}
+</head>
+<body data-page="{{ page }}">
+<a class="skip-link" href="#main">Skip to main content</a>
+{% if not release %}
+<div class="preview-banner" role="note">
+  <strong>Preview build.</strong> Items marked <span class="badge badge-pending">Pending</span> are awaiting confirmation and are excluded from the public release.
+</div>
+{% endif %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{ site.person.name }}, home">
+      <span class="brand-mark" aria-hidden="true">SB</span>
+      <span class="brand-name">{{ site.person.name }}</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/projects/" {% if page in ['projects', 'project'] %}aria-current="page"{% endif %}>Projects</a></li>
+        <li><a href="/about/" {% if page == 'about' %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/resume/" {% if page == 'resume' %}aria-current="page"{% endif %}>Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+        <svg class="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+        <svg class="icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div>
+      <h2 class="footer-title">Let's talk</h2>
+      <p class="muted">{{ site.person.availability }}. Based in {{ site.person.location }}.</p>
+    </div>
+    <ul class="contact-list" aria-label="Contact links">
+      {% for l in site.links %}
+      <li>
+        <span class="contact-label">{{ l.label }}</span>
+        <a href="{{ l.url }}" {% if l.kind != 'email' %}rel="me noopener" target="_blank"{% endif %}>{{ l.text }}{% if l.kind != 'email' %}<span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>
+        {{ pending(l) }}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="container footer-meta">
+    <p class="muted small">© {{ year }} {{ site.person.name }}. Built with Python + Jinja2, hosted on GitHub Pages. <a href="https://github.com/Sathvika2404/Sathvika2404.github.io">Site source</a>.</p>
+  </div>
+</footer>
+<script src="/static/js/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

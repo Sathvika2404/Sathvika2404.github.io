@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pending, project_card, roadmap_list %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">{{ site.person.headline }}</p>
+    <h1 class="hero-title">{{ site.person.tagline }}</h1>
+    <p class="hero-meta">
+      <span>{{ site.person.location }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ site.person.availability }}</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/projects/">View projects</a>
+      {% if site.resume and site.resume.available %}<a class="btn btn-secondary" href="/{{ site.resume.public_pdf }}" download>Download resume (PDF)</a>{{ pending(site.resume) }}{% else %}<a class="btn btn-secondary" href="/resume/">Resume</a>{% endif %}
+    </div>
+    <ul class="hero-links" aria-label="Profiles">
+      {% for l in site.links %}
+      <li><a href="{{ l.url }}" {% if l.kind != 'email' %}rel="me noopener" target="_blank"{% endif %}>{{ l.label }}{% if l.kind != 'email' %}<span class="sr-only"> (opens in a new tab)</span>{% endif %}</a>{{ pending(l) }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="featured-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="featured-heading">Featured projects</h2>
+      <p class="muted">End-to-end case studies: business problem, data model, validated analysis and recommendations.</p>
+    </div>
+    {% if featured %}
+    <div class="grid {{ 'featured-wide' if featured | length == 1 else 'cards-' ~ (featured | length if featured | length < 3 else 3) }}">
+      {% for p in featured[:3] %}{{ project_card(p) }}{% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">The first case study is being finalized.</p>
+    {% endif %}
+    {% if roadmap %}
+    <details class="roadmap-box">
+      <summary>Projects in development ({{ roadmap | length }})</summary>
+      {{ roadmap_list(roadmap) }}
+    </details>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="exp-heading">
+  <div class="container two-col">
+    <div>
+      <h2 id="exp-heading">Experience</h2>
+      <ol class="timeline">
+        {% for e in site.experience %}
+        <li>
+          <h3 class="timeline-title">{{ e.title }}</h3>
+          <p class="timeline-org">{{ e.org }} · {{ e.location }}</p>
+          <p class="timeline-dates muted">{{ e.dates }}</p>
+          {% if e.bullets %}<p class="timeline-lede">{{ e.bullets[0].text }} {{ pending(e.bullets[0]) }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      <p><a href="/about/#experience">Full experience →</a></p>
+    </div>
+    <div>
+      <h2>Education</h2>
+      {% for ed in site.education %}
+      <p class="edu"><strong>{{ ed.degree }}</strong><br>{{ ed.school }} · {{ ed.dates }}</p>
+      {% endfor %}
+      {% for c in site.certifications %}
+      <p class="edu"><strong>{{ c.name }}</strong><br>{{ c.issuer }}</p>
+      {% endfor %}
+      <h2 class="mt">Toolkit</h2>
+      <ul class="tags tags-lg" aria-label="Core tools">
+        {% for g in site.skills[:2] %}{% for s in g['items'] %}<li>{{ s.name }}</li>{% endfor %}{% endfor %}
+      </ul>
+      <p><a href="/about/#skills">Skills with project evidence →</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

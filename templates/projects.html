@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pending, project_card, roadmap_list %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Projects</h1>
+    <p class="lead">Each case study follows the same structure: business problem, data and its quality, data model, analysis, dashboard, findings, recommendations, limitations and validation. Every number traces back to code in the project repository.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    {% if featured %}
+    <h2 class="sr-only">Case studies</h2>
+    <div class="grid cards-2">
+      {% for p in featured %}{{ project_card(p) }}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if roadmap %}
+    <h2 class="mt-lg">In development</h2>
+    <p class="muted">These projects are being built and validated. They will be published here once complete.</p>
+    {{ roadmap_list(roadmap) }}
+    {% endif %}
+
+    {% if site.earlier_projects %}
+    <h2 class="mt-lg">Earlier projects</h2>
+    <div class="grid cards-3">
+      {% for e in site.earlier_projects %}
+      <article class="card card-plain">
+        <div class="card-body">
+          <h3 class="card-title">{{ e.name }} {{ pending(e) }}</h3>
+          <p class="muted small">{{ e.tools }}</p>
+          <p>{{ e.summary }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pending %}
+{% block content %}
+<section class="page-head">
+  <div class="container narrow">
+    <h1>Resume</h1>
+    <p class="lead">{{ site.person.headline }} · {{ site.person.location }} · {{ site.person.availability }}</p>
+    {% if site.resume and site.resume.available %}
+    <p><a class="btn btn-primary" href="/{{ site.resume.public_pdf }}" download>Download resume (PDF)</a> {{ pending(site.resume) }}</p>
+    {% else %}
+    <p class="muted">A downloadable PDF will be available here shortly.{% if site.resume and not release %} <span class="badge badge-pending">Pending</span>{% endif %}</p>
+    {% endif %}
+  </div>
+</section>
+<section class="section">
+  <div class="container narrow resume-inline">
+    <h2>Experience</h2>
+    {% for e in site.experience %}
+    <h3>{{ e.title }}</h3>
+    <p class="role-meta">{{ e.org }} · {{ e.location }} · <span class="muted">{{ e.dates }}</span></p>
+    {% if e.bullets %}<ul class="bullets">{% for b in e.bullets %}<li>{{ b.text }} {{ pending(b) }}</li>{% endfor %}</ul>{% endif %}
+    {% endfor %}
+    <h2>Education</h2>
+    {% for ed in site.education %}<p><strong>{{ ed.degree }}</strong> — {{ ed.school }}, {{ ed.dates }}</p>{% endfor %}
+    {% for c in site.certifications %}<p><strong>{{ c.name }}</strong> — {{ c.issuer }}</p>{% endfor %}
+    <h2>Skills</h2>
+    {% for g in site.skills %}<p><strong>{{ g.group }}:</strong> {{ g['items'] | map(attribute='name') | join(', ') }}</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
