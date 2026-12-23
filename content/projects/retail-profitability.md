@@ -1,0 +1,188 @@
+---
+slug: retail-profitability
+order: 1
+status: review          # review -> visible in preview only; set to "published" after approval
+title: "Retail Sales & Profitability Analytics"
+domain: "Retail · Profitability"
+tools: ["SQL", "DuckDB", "Python", "pandas", "Power BI data model", "DAX", "Power Query"]
+repo: "https://github.com/Sathvika2404/retail-profitability-analytics"
+thumbnail: "static/img/projects/retail-profitability.svg"
+og_image: "static/img/projects/retail-profitability-og.png"
+question: "Revenue fell two years in a row. Is it price, volume, product mix, discounting, stores or currency?"
+headline_finding: "Margin held at 56%. Product mix explained $1.88M of the $2.36M decline in 2025."
+summary: >-
+  A validated star schema over 224K multi-currency order lines, 13 analytical SQL queries,
+  a price–volume–mix revenue bridge, and an automated test suite that recomputes every
+  headline number independently.
+kpis:
+  - { label: "Net sales 2025", value: "$29.3M", context: "−7.5% vs. 2024" }
+  - { label: "Gross margin", value: "56.0%", context: "55.8–56.1% every year" }
+  - { label: "Mix effect", value: "−$1.88M", context: "of −$2.36M change" }
+  - { label: "Validation", value: "26 + 9", context: "SQL checks + pandas tests" }
+charts:
+  - id: annual
+    data: retail-profitability.json
+    key: annual
+    alt: "Grouped bar chart of net sales and gross profit by year, 2017 to 2025. Net sales peak at 43.8 million dollars in 2023, then fall to 31.6 million in 2024 and 29.3 million in 2025."
+    label_header: "Year"
+  - id: pvm
+    data: retail-profitability.json
+    key: pvm
+    alt: "Bar chart of the 2024 to 2025 net sales change by driver: price plus 1.6 thousand, volume minus 0.50 million, mix minus 1.88 million, new products plus 0.27 million, lost products minus 0.26 million dollars."
+    label_header: "Driver"
+    note: "The five effects sum exactly to the −$2,362,201 change in net sales (validated in SQL and recomputed in pandas)."
+  - id: discount
+    data: retail-profitability.json
+    key: discount
+    alt: "Bar chart of gross margin by discount depth, 2017 to 2025: 58.4 percent with no discount, 57.2 percent at 0 to 5 percent, 54.7 percent at 5 to 10 percent, 52.9 percent at 10 to 15 percent."
+    label_header: "Discount band"
+    note: "Historical association only. Discounts were not randomly assigned, so this does not measure what discounts caused."
+  - id: category
+    data: retail-profitability.json
+    key: category
+    alt: "Horizontal bar chart of 2025 gross profit by category. Computers lead with 5.9 million dollars, followed by cell phones at 3.1 million and home appliances at 2.6 million; games and toys are lowest at 0.17 million."
+    label_header: "Category"
+status_table:
+  - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
+  - { stage: "Technical validation", state: done, text: "26 SQL checks (25 pass, 1 documented warning) · 9 independent pandas tests pass" }
+  - { stage: "Native Power BI report", state: todo, text: "Not built yet. Model spec, DAX library and wireframes are ready in the repository" }
+  - { stage: "Power BI reconciliation (DAX vs. SQL)", state: todo, text: "Waiting on the native report (36-check list prepared)" }
+  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
+---
+
+## Executive summary
+
+Contoso, a fictional consumer-electronics retailer, sells through 73 physical stores in 8 countries and an online store, in 5 currencies. Net sales peaked at **$43.8M in 2023**, then fell **27.8% in 2024** and **7.5% in 2025, to $29.3M**. Gross margin stayed between **55.8% and 56.1% in every year**.
+
+> **The decline is a revenue problem, not a margin problem.** In 2025 it came mainly from customers buying a lower-priced mix of products. Like-for-like prices were flat.
+
+<div class="callout" markdown="1">
+**About the data.** This is SQLBI's *synthetic* Contoso dataset (MIT license), chosen because it has realistic multi-table structure, costs, discounts, stores and currencies. Trends like the 2023 peak are generator settings. The project demonstrates method; it makes no claims about a real company. **Returns aren't in the data and weren't simulated.**
+</div>
+
+## Business problem
+
+Leadership needed to know **why revenue was falling and where to act**, with every number traceable. The stakeholder questions were:
+
+- **Finance:** is margin eroding? How much of growth is currency?
+- **Merchandising:** which categories and products drive profit, and which should be reviewed?
+- **Pricing:** do deeper discounts pay for themselves?
+- **Store operations:** which stores and countries under-perform, measured fairly?
+
+## Data and quality
+
+| | |
+|---|---|
+| Source | SQLBI Contoso Data Generator V2, 100K-order CSV release, SHA-256 verified |
+| Size | 223,974 order lines · 93,470 orders · 2,517 products · 74 stores · 5 currencies |
+| Period | May 2016 – Dec 2025 (2016 is partial and excluded from year-over-year headlines) |
+
+The data is internally consistent, so the quality work focused on **proving** that and on catching **modeling** errors:
+
+- 0 orphan keys across 5 relationships.
+- 0 mismatches between the sales file and the order header and detail files.
+- Exchange rates match the FX table on every line.
+- 0 sales outside store open dates.
+- **1 documented issue:** a store with a close date but a blank status, inferred as Closed and flagged.
+- **A precision trap.** Prices carry 6 decimal places, and a 4-decimal staging type silently shifted totals by $0.53 and moved lines across discount-band edges. The independent tests caught it.
+- **Historical prices.** The product table holds *today's* price, while historical lines differ by up to 2.5×. All analysis uses line-level prices.
+
+## Data model
+
+A star schema at **order-line grain**: `fact_sales` with five dimensions (`dim_date`, `dim_product`, `dim_store`, `dim_customer`, `dim_currency`), all many-to-one and single-direction. Customer names, addresses and birthdays are **excluded** from the model (data minimisation), and a test enforces it.
+
+| Table | Role | Grain / rows | Joins to the fact on |
+|-------|------|--------------|----------------------|
+| `fact_sales` | Fact | 1 row per order line · 223,974 | — |
+| `dim_date` | Dimension (marked date table) | 1 row per day, 2016–2026 | `order_date_key` |
+| `dim_product` | Dimension | 2,517 products, category › subcategory | `product_key` |
+| `dim_store` | Dimension | 74 stores incl. Online, size and open dates | `store_key` |
+| `dim_customer` | Dimension | Geography and age band only | `customer_key` |
+| `dim_currency` | Dimension | 5 currencies | `currency_code` |
+
+The pipeline is: download and checksum → typed staging (explicit casts) → star schema → 13 analysis queries → 26 validation checks → Parquet for Power BI, plus CSV and JSON results.
+
+## Findings
+
+### 1. Revenue fell while margin held
+
+[[chart:annual]]
+
+Orders fell only 1.2% in 2025, but **average order value fell 6.3%**, to $1,864. The discount rate stayed between 5.8% and 6.1% of gross sales throughout, so discounting didn't creep up.
+
+### 2. Product mix drove the 2025 decline
+
+[[chart:pvm]]
+
+A product-level **price–volume–mix bridge** splits the −$2.36M change:
+
+- **−$1.88M mix:** customers shifted toward lower-priced products.
+- **−$0.50M volume.**
+- **Flat like-for-like price.**
+- New and lost products roughly offset each other.
+
+The 2024 decline was different: mostly volume (−$7.41M) and lower prices (−$3.57M).
+
+### 3. Deeper discounts went with lower margins, not bigger baskets
+
+[[chart:discount]]
+
+The margin decline holds **within every one of the 8 categories**. Units per line were essentially identical in every discount band (3.13–3.15). This is an association in historical data. Discounts weren't randomly assigned, so the right next step is a controlled test, not a policy change.
+
+### 4. Profit is concentrated, and category performance diverged
+
+[[chart:category]]
+
+**26% of products (638 of 2,448) generated 80% of 2025 gross profit**, while 48% generated only 5%. Among categories:
+
+- Computers is the largest, at 35.6% of sales, and fell 8.5%.
+- TV & Video fell 35.4%.
+- Cameras (+29.7%) and Audio (+23.8%) grew.
+
+### 5. Online fell while store countries grew
+
+Online is **54.9%** of 2025 sales and fell **18.0%**. US stores fell 9.9%, while stores in **all seven other countries grew** (Germany +49.6%). Online delivery time improved from 8.8 days (2016) to 3.0 (2025), so slower delivery doesn't explain the decline.
+
+### 6. Store productivity depends heavily on size
+
+Annualised net sales per m² (adjusted for days open) range from **$56 to $741** across 57 stores, with a median of $168. Size and productivity are strongly negatively correlated (**r = −0.59**): stores of 2,000 m² or more have a median of $125/m², against $189/m² for smaller stores. Large formats need their own benchmark.
+
+### 7. Currency barely mattered in 2025
+
+Constant-currency growth was −7.1%, against −7.5% reported, an FX impact of −0.3 points. In 2022, by contrast, a stronger dollar cut reported growth by **7.0 points**.
+
+## Recommendations
+
+These are **proposals to test**, not measured outcomes:
+
+1. **Diagnose the online decline first:** it's the largest channel, falling while every store country except the US grew. Next step: a customer-level cohort cut.
+2. **Focus on basket value, not price:** merchandising and attach-selling in higher-priced categories, tracked with a monthly mix measure.
+3. **Run a controlled test before keeping 10–15% discounts.** That band carries a 5.5-point lower margin, with no observed basket benefit.
+4. **Review 153 "priority" products:** each meets three criteria (sales down more than 20%, bottom-quartile margin, Pareto class C). Together they're only 0.6% of sales.
+5. **Benchmark large-format stores separately,** and report constant-currency growth alongside USD.
+
+## Dashboard
+
+The charts on this page are an **interactive web preview built from the validated SQL outputs. They are not a Power BI report.**
+
+The repository contains a complete kit for the native Power BI report:
+
+- Power Query scripts and the model and relationship specification.
+- A DAX library: time intelligence, price-volume-mix measures using context transition, ABC classification, constant currency and store productivity.
+- A report theme and wireframes for 5 pages with drill-through and row-level security.
+- A **36-check reconciliation list** that compares DAX results with SQL.
+
+Screenshots of the native report will replace this note once it's built and reconciled.
+
+## Validation
+
+- **26 SQL checks** run on every build. They cover keys, referential integrity, consistency, validity, FX accuracy, totals reconciling to the cent, and the PVM summing exactly.
+- **9 pytest tests** recompute the KPIs **in pandas directly from the raw CSV files**: totals, yearly KPIs, AOV, YoY, discount bands, the 2025 PVM, the Pareto count and constant currency. They must agree with SQL.
+
+## Limitations
+
+- **Synthetic data**, as noted above.
+- **No returns**, so revenue is net of discounts but not of returns.
+- **Correlation only for discounts.**
+- **Analysis thresholds are judgement calls:** the PVM level and the underperformer rule are documented and easy to change.
+- **The native Power BI report hasn't been built or validated yet.**

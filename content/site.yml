@@ -1,0 +1,126 @@
+# ---------------------------------------------------------------------------
+# Single source of site content. Edit this file to update the website.
+#
+# Every item may carry `status:`
+#   confirmed  -> published in both preview and release builds
+#   pending    -> shown in the PREVIEW build with a "Pending" marker,
+#                 automatically EXCLUDED from `python build.py --release`
+# Facts here must come from cv.md or from Sathvika's confirmed answers.
+# ---------------------------------------------------------------------------
+
+base_url: "https://sathvika2404.github.io"
+
+person:
+  name: "Sathvika Bolishetty"
+  headline: "Data Analyst | Business Intelligence | Power BI"
+  tagline: "I turn operational data into validated, decision-ready reporting with SQL, Power BI, Python and Excel."
+  location: "Milwaukee, Wisconsin, USA"
+  availability: "Open to full-time roles and relocation across the US"
+  description: >-
+    Portfolio of Sathvika Bolishetty, Data Analyst seeking full-time Data Analyst,
+    Business Intelligence and Power BI roles in the United States. SQL, Power BI,
+    DAX, Power Query, Python, Excel and Tableau case studies.
+
+links:
+  - { label: "Email", kind: email, url: "mailto:sathvikabolishetty@gmail.com", text: "sathvikabolishetty@gmail.com", status: confirmed }
+  - { label: "LinkedIn", kind: linkedin, url: "https://www.linkedin.com/in/sathvikab12", text: "linkedin.com/in/sathvikab12", status: pending, note: "Confirm which LinkedIn URL is current" }
+  - { label: "GitHub", kind: github, url: "https://github.com/Sathvika2404", text: "github.com/Sathvika2404", status: confirmed }
+
+resume:
+  public_pdf: "assets/resume/Sathvika-Bolishetty-Resume.pdf"
+  status: pending          # generated in Phase 4, after review
+  note: "Public resume PDF (no phone number) is generated in Phase 4"
+
+about:
+  - >-
+    I'm a data analyst with hands-on experience validating and reconciling
+    restaurant-operations sales data across source systems, catching data-quality
+    issues before they reach downstream reporting, and comparing actual sales
+    against forecasts.
+  - >-
+    I completed an M.S. in Information Technology Management at the University of
+    Wisconsin–Milwaukee, with a Certificate in Data Analytics. I work in SQL,
+    Power BI (DAX and Power Query), Python, Excel and Tableau.
+  - >-
+    I'm most interested in roles where reporting has to be trusted: building
+    clean data models, defining KPIs precisely, and explaining what the numbers
+    mean for the business.
+
+experience:
+  - title: "Data Analyst Intern — Restaurant Operations"
+    org: "University of Wisconsin–Milwaukee"
+    location: "Milwaukee, WI"
+    dates: "February 2026 – December 2026"
+    status: confirmed
+    bullets:
+      - text: "Validated 500+ daily sales transaction records across 7 restaurant operations, extracting prior-day data from Oracle EMC and maintaining matching records in Food Service Suite (FSS)."
+        status: pending
+        note: "500+ records / 7 operations claims awaiting confirmation"
+      - text: "Ran daily data-quality checks to detect missing values, outdated records and gaps for newly introduced menu items; investigated discrepancies and escalated unresolved exceptions to the team lead."
+        status: confirmed
+      - text: "Reconciled sales data between Oracle EMC and FSS to verify completeness and accuracy before downstream review by the IT Business Analyst team."
+        status: confirmed
+      - text: "Performed actual-vs.-forecast sales variance analysis and maintained validated historical sales data used for future forecasting."
+        status: confirmed
+  - title: "Junior Analyst"
+    org: "Elewayte"
+    location: "Hyderabad, India"
+    dates: "March 2023 – May 2023"
+    status: confirmed
+    bullets: []          # responsibilities pending confirmation (see resume-review.md)
+    pending_note: "Responsibilities pending confirmation"
+
+education:
+  - degree: "Master of Science in Information Technology Management"
+    school: "University of Wisconsin–Milwaukee"
+    dates: "December 2025"
+    status: confirmed
+certifications:
+  - name: "Certificate in Data Analytics"
+    issuer: "University of Wisconsin–Milwaukee"
+    status: confirmed
+
+# Skills: grouped, no proficiency percentages. `evidence` lists project slugs
+# where the skill is demonstrated; links render only for published projects.
+skills:
+  - group: "BI & Visualization"
+    items:
+      - { name: "Power BI", evidence: [] }   # link once the native report is built and reconciled
+      - { name: "DAX", evidence: [] }
+      - { name: "Power Query (M)", evidence: [] }
+      - { name: "Tableau", evidence: [] }
+      - { name: "Excel", evidence: [] }
+  - group: "Data & Programming"
+    items:
+      - { name: "SQL (CTEs, window functions)", evidence: [retail-profitability] }
+      - { name: "Python (pandas)", evidence: [retail-profitability] }
+      - { name: "DuckDB", evidence: [retail-profitability] }
+  - group: "Analytics"
+    items:
+      - { name: "Dimensional modeling (star schema)", evidence: [retail-profitability] }
+      - { name: "Data validation & reconciliation", evidence: [retail-profitability] }
+      - { name: "KPI definition", evidence: [retail-profitability] }
+      - { name: "Forecast-vs-actual analysis", evidence: [] }
+      - { name: "Exploratory data analysis", evidence: [] }
+  - group: "Systems used professionally"
+    items:
+      - { name: "Oracle EMC", evidence: [] }
+      - { name: "Food Service Suite (FSS)", evidence: [] }
+
+# Earlier projects from cv.md (text only — no repositories published yet).
+earlier_projects:
+  - name: "Sales Performance Dashboard"
+    tools: "Power BI, SQL, Excel"
+    summary: "Analyzed 10,000+ sales transactions for regional, product and customer performance; built a Power BI dashboard tracking revenue, profit margin and year-over-year growth."
+    status: pending
+    note: "Confirm whether to show earlier CV projects (no repo available)"
+  - name: "Customer Churn Prediction"
+    tools: "Python, scikit-learn, pandas, Seaborn"
+    summary: "Exploratory analysis of 7,000+ customer records and a logistic regression churn model (82% accuracy)."
+    status: pending
+    note: "Confirm whether to show earlier CV projects (no repo available)"
+  - name: "HR Analytics — Employee Attrition"
+    tools: "Python, Tableau, Excel"
+    summary: "Analyzed 1,400+ employee records for attrition drivers; built a Tableau dashboard of attrition by department, gender and experience."
+    status: pending
+    note: "Confirm whether to show earlier CV projects (no repo available)"
