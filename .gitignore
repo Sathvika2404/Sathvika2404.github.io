@@ -1,0 +1,9 @@
+_site/
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env
+# The APPLICATION resume (with phone number) must never be committed here.
+*application*.pdf
+*-with-phone*.pdf
