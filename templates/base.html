@@ -13,7 +13,7 @@
 <meta property="og:title" content="{{ full_title }}">
 <meta property="og:description" content="{{ (project.summary if project is defined else site.person.description) | trim }}">
 <meta property="og:url" content="{{ site.base_url }}{{ path }}">
-{% if project is defined and (project.og_image or project.thumbnail) %}<meta property="og:image" content="{{ site.base_url }}/{{ project.og_image or project.thumbnail }}">{% endif %}
+{% if project is defined and (project.og_image or project.thumbnail) %}<meta property="og:image" content="{{ site.base_url }}/{{ project.og_image or project.thumbnail }}">{% else %}<meta property="og:image" content="{{ site.base_url }}/static/img/og-default.png">{% endif %}
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0B1F3A">

@@ -12,6 +12,15 @@
     if (toggle) toggle.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
     document.querySelectorAll(".chart-canvas[data-chart]").forEach(drawChart); // recolour
   }
+  // Follow OS theme changes unless the visitor picked a theme explicitly.
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function (e) {
+      var saved = null; try { saved = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
+      if (!saved) applyTheme(e.matches ? "dark" : "light");
+    };
+    if (mq.addEventListener) mq.addEventListener("change", onChange);
+  }
   if (toggle) {
     toggle.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     toggle.addEventListener("click", function () {
@@ -65,18 +74,20 @@
     if (parent) parent.appendChild(n);
     return n;
   }
+  var signed = false;
   function fmt(v, f, short) {
     if (v === null || v === undefined) return "—";
     var neg = v < 0, a = Math.abs(v), s;
     if (f === "usd_m") {
       if (a < 0.5) return "$0";
+      if (a < 1e3) return (neg ? "−" : "") + "$" + Math.round(a);
       s = a >= 1e6 ? "$" + (a / 1e6).toFixed(short ? 1 : 2) + "M" : "$" + Math.round(a / 1e3).toLocaleString("en-US") + "K";
     } else if (f === "pct") {
       s = (a * 100).toFixed(1) + "%";
     } else {
       s = a.toLocaleString("en-US", { maximumFractionDigits: 2 });
     }
-    return (neg ? "−" : "") + s;
+    return (neg ? "−" : (signed && v > 0 ? "+" : "")) + s;
   }
   function niceMax(v) {
     if (v <= 0) return 1;
@@ -102,6 +113,7 @@
     host.innerHTML = "";
     var colors = [css("--chart-1"), css("--chart-2")], neg = css("--chart-neg");
     var series = spec.series, labels = spec.labels, f = spec.format;
+    signed = !!spec.signed;
     var all = [];
     series.forEach(function (s) { s.values.forEach(function (v) { if (v !== null) all.push(v); }); });
     var lo = Math.min(0, Math.min.apply(null, all)), hi = Math.max(0, Math.max.apply(null, all));
@@ -117,13 +129,13 @@
       var rowH = 30, padL = Math.min(190, Math.round(W * 0.4)), padR = 64, H = labels.length * rowH + 10;
       var maxChars = Math.floor((padL - 12) / 6.6);
       var svg = el("svg", { viewBox: "0 0 " + W + " " + H, "aria-hidden": "true", focusable: "false" }, host);
-      var max = niceMax(hi), x = function (v) { return padL + (v / max) * (W - padL - padR); };
+      var max = niceMax(Math.max(hi, -lo)), x = function (v) { return padL + (Math.abs(v) / max) * (W - padL - padR); };
       labels.forEach(function (lab, i) {
         var v = series[0].values[i], y = i * rowH + 4;
         var t = el("text", { x: padL - 10, y: y + rowH / 2 + 1, "text-anchor": "end", "dominant-baseline": "middle" }, svg);
         t.textContent = lab.length > maxChars ? lab.slice(0, maxChars - 1) + "…" : lab;
         if (lab.length > maxChars) { var tt = el("title", {}, t); tt.textContent = lab; }
-        var r = el("rect", { x: padL, y: y + 4, width: Math.max(1, x(v) - padL), height: rowH - 10, rx: 3, fill: colors[0] }, svg);
+        var r = el("rect", { x: padL, y: y + 4, width: Math.max(1, x(v) - padL), height: rowH - 10, rx: 3, fill: v < 0 ? neg : colors[0] }, svg);
         var vt = el("text", { x: x(v) + 6, y: y + rowH / 2 + 1, "dominant-baseline": "middle", class: "val" }, svg);
         vt.textContent = fmt(v, f);
         r.addEventListener("mousemove", function (e) { showTip(e, lab + ": " + fmt(v, f)); });
@@ -139,6 +151,8 @@
     var step = niceStep(hi - lo || 1, 4);
     var top = Math.ceil(hi / step) * step, bot = Math.floor(lo / step) * step;
     if (top === hi && hi > 0) top += step * 0.25;   // headroom for value labels
+    if (bot === lo && lo < 0) bot -= step * 0.25;
+    if (top === bot) top = bot + 1;                  // all-zero data
     var y = function (v) { return pt + (top - v) / (top - bot) * (H2 - pt - pb); };
     var g = el("g", { class: "grid" }, svg2);
     for (var gv = bot; gv <= top + step * 1e-9; gv += step) {

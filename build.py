@@ -60,6 +60,7 @@ def load_project(path: Path) -> dict:
         for optional in ("title", "note", "label_header"):
             chart.setdefault(optional, None)
         chart.setdefault("alt", data.get("title", "Chart"))
+        data["signed"] = bool(chart.get("signed"))
         chart["spec"] = data
         chart["json"] = json.dumps(data, separators=(",", ":"))
     if meta.get("status") not in PROJECT_STATUSES:

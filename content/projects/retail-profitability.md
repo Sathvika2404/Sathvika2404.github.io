@@ -18,7 +18,7 @@ kpis:
   - { label: "Net sales 2025", value: "$29.3M", context: "−7.5% vs. 2024" }
   - { label: "Gross margin", value: "56.0%", context: "55.8–56.1% every year" }
   - { label: "Mix effect", value: "−$1.88M", context: "of −$2.36M change" }
-  - { label: "Validation", value: "26 + 9", context: "SQL checks + pandas tests" }
+  - { label: "Validation", value: "28 + 9", context: "SQL checks + pandas tests" }
 charts:
   - id: annual
     data: retail-profitability.json
@@ -30,6 +30,7 @@ charts:
     key: pvm
     alt: "Bar chart of the 2024 to 2025 net sales change by driver: price plus 1.6 thousand, volume minus 0.50 million, mix minus 1.88 million, new products plus 0.27 million, lost products minus 0.26 million dollars."
     label_header: "Driver"
+    signed: true
     note: "The five effects sum exactly to the −$2,362,201 change in net sales (validated in SQL and recomputed in pandas)."
   - id: discount
     data: retail-profitability.json
@@ -44,7 +45,7 @@ charts:
     label_header: "Category"
 status_table:
   - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
-  - { stage: "Technical validation", state: done, text: "26 SQL checks (25 pass, 1 documented warning) · 9 independent pandas tests pass" }
+  - { stage: "Technical validation", state: done, text: "28 SQL checks (27 pass, 1 documented warning) · 9 independent pandas tests pass" }
   - { stage: "Native Power BI report", state: todo, text: "Not built yet. Model spec, DAX library and wireframes are ready in the repository" }
   - { stage: "Power BI reconciliation (DAX vs. SQL)", state: todo, text: "Waiting on the native report (36-check list prepared)" }
   - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
@@ -52,7 +53,7 @@ status_table:
 
 ## Executive summary
 
-Contoso, a fictional consumer-electronics retailer, sells through 73 physical stores in 8 countries and an online store, in 5 currencies. Net sales peaked at **$43.8M in 2023**, then fell **27.8% in 2024** and **7.5% in 2025, to $29.3M**. Gross margin stayed between **55.8% and 56.1% in every year**.
+Contoso, a fictional consumer-electronics retailer, has operated 73 physical stores in 8 countries (57 open in 2025) plus an online store, selling in 5 currencies. Net sales peaked at **$43.8M in 2023**, then fell **27.8% in 2024** and **7.5% in 2025, to $29.3M**. Gross margin stayed between **55.8% and 56.1% in every year**.
 
 > **The decline is a revenue problem, not a margin problem.** In 2025 it came mainly from customers buying a lower-priced mix of products. Like-for-like prices were flat.
 
@@ -100,7 +101,7 @@ A star schema at **order-line grain**: `fact_sales` with five dimensions (`dim_d
 | `dim_customer` | Dimension | Geography and age band only | `customer_key` |
 | `dim_currency` | Dimension | 5 currencies | `currency_code` |
 
-The pipeline is: download and checksum → typed staging (explicit casts) → star schema → 13 analysis queries → 26 validation checks → Parquet for Power BI, plus CSV and JSON results.
+The pipeline is: download and checksum → typed staging (explicit casts) → star schema → 13 analysis queries → 28 validation checks → Parquet for Power BI, plus CSV and JSON results.
 
 ## Findings
 
@@ -116,14 +117,14 @@ Orders fell only 1.2% in 2025, but **average order value fell 6.3%**, to $1,864.
 
 A product-level **price–volume–mix bridge** splits the −$2.36M change:
 
-- **−$1.88M mix:** customers shifted toward lower-priced products.
+- **−$1.88M mix:** the sales mix shifted toward lower-priced products.
 - **−$0.50M volume.**
 - **Flat like-for-like price.**
 - New and lost products roughly offset each other.
 
 The 2024 decline was different: mostly volume (−$7.41M) and lower prices (−$3.57M).
 
-### 3. Deeper discounts went with lower margins, not bigger baskets
+### 3. Deeper discounts went with lower margins, not more units
 
 [[chart:discount]]
 
@@ -141,11 +142,11 @@ The margin decline holds **within every one of the 8 categories**. Units per lin
 
 ### 5. Online fell while store countries grew
 
-Online is **54.9%** of 2025 sales and fell **18.0%**. US stores fell 9.9%, while stores in **all seven other countries grew** (Germany +49.6%). Online delivery time improved from 8.8 days (2016) to 3.0 (2025), so slower delivery doesn't explain the decline.
+Online is **54.9%** of 2025 sales and fell **18.0%**. US stores fell 9.9%, while stores in **all seven other countries grew** (Germany +49.6%). Online delivery times stayed near 3 days in 2024–2025 (8.8 days back in 2016), so there's no sign of a delivery problem behind it.
 
-### 6. Store productivity depends heavily on size
+### 6. Per-m² rankings penalise large stores
 
-Annualised net sales per m² (adjusted for days open) range from **$56 to $741** across 57 stores, with a median of $168. Size and productivity are strongly negatively correlated (**r = −0.59**): stores of 2,000 m² or more have a median of $125/m², against $189/m² for smaller stores. Large formats need their own benchmark.
+Annualised net sales per m² range from **$56 to $741** across the 57 stores open in 2025, with a median of $168. Stores of 2,000 m² or more have a median of $125/m², against $189/m² for smaller stores (r = −0.59 between size and sales per m²). **That gap is largely mechanical:** size is the denominator, and in absolute terms bigger stores sell *more* per day (r = +0.50). So the right comparison is large stores against large stores, not one league table.
 
 ### 7. Currency barely mattered in 2025
 
@@ -156,8 +157,8 @@ Constant-currency growth was −7.1%, against −7.5% reported, an FX impact of 
 These are **proposals to test**, not measured outcomes:
 
 1. **Diagnose the online decline first:** it's the largest channel, falling while every store country except the US grew. Next step: a customer-level cohort cut.
-2. **Focus on basket value, not price:** merchandising and attach-selling in higher-priced categories, tracked with a monthly mix measure.
-3. **Run a controlled test before keeping 10–15% discounts.** That band carries a 5.5-point lower margin, with no observed basket benefit.
+2. **Focus on order value, not price:** merchandising and attach-selling in higher-priced categories, tracked with a monthly mix measure.
+3. **Run a controlled test before keeping 10–15% discounts.** That band carries a 5.5-point lower margin, with no difference in units per line.
 4. **Review 153 "priority" products:** each meets three criteria (sales down more than 20%, bottom-quartile margin, Pareto class C). Together they're only 0.6% of sales.
 5. **Benchmark large-format stores separately,** and report constant-currency growth alongside USD.
 
@@ -165,7 +166,7 @@ These are **proposals to test**, not measured outcomes:
 
 The charts on this page are an **interactive web preview built from the validated SQL outputs. They are not a Power BI report.**
 
-The repository contains a complete kit for the native Power BI report:
+The repository contains an implementation kit for the native Power BI report (being built now):
 
 - Power Query scripts and the model and relationship specification.
 - A DAX library: time intelligence, price-volume-mix measures using context transition, ABC classification, constant currency and store productivity.
@@ -176,7 +177,7 @@ Screenshots of the native report will replace this note once it's built and reco
 
 ## Validation
 
-- **26 SQL checks** run on every build. They cover keys, referential integrity, consistency, validity, FX accuracy, totals reconciling to the cent, and the PVM summing exactly.
+- **28 SQL checks** run on every build. They cover keys, referential integrity, consistency, validity, FX accuracy, totals reconciling to the cent, and the PVM summing exactly.
 - **9 pytest tests** recompute the KPIs **in pandas directly from the raw CSV files**: totals, yearly KPIs, AOV, YoY, discount bands, the 2025 PVM, the Pareto count and constant currency. They must agree with SQL.
 
 ## Limitations

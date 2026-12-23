@@ -2,7 +2,7 @@
 {% set spec = chart.spec %}
 {% macro fmt(v) -%}
 {%- if v is none -%}—
-{%- elif spec.format == 'usd_m' -%}{{ ('−' if v < 0 else '') }}${{ '%.2f' | format((v | abs) / 1000000) }}M
+{%- elif spec.format == 'usd_m' -%}{{ ('−' if v < 0 else ('+' if spec.signed and v > 0 else '')) }}{% if (v | abs) >= 1000000 %}${{ '%.2f' | format((v | abs) / 1000000) }}M{% else %}${{ '{:,.0f}'.format(v | abs) }}{% endif %}
 {%- elif spec.format == 'pct' -%}{{ '%.1f' | format(v * 100) }}%
 {%- else -%}{{ '{:,.2f}'.format(v) }}
 {%- endif -%}
