@@ -38,7 +38,7 @@ status_table:
   - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
 ---
 
-## Executive summary
+## Findings
 
 The General Fund is San Francisco's main operating fund: $5.34B of operating spending and $7.40B of revenue in FY2026. Comparing actual results with the **original adopted budget** over eight years:
 
@@ -54,9 +54,6 @@ Budget analysts need to know which variances are noise and which are **structura
 ## Data and approach
 
 DataSF open data (ODC-PDDL, public domain): the Budget and the Spending & Revenue datasets, 445,088 records, modelled in DuckDB. Budget and actuals are aligned to one grain with a full outer join, so every variance is a simple subtraction. The "core" scope (General Fund operating, excluding transfers and internal allocations) is a documented rule. 27 SQL checks cover totals, keys and reconciliation.
-
-## Findings
-
 
 Details and every figure's source query: [docs/07_findings.md](https://github.com/Sathvika2404/financial-performance-analytics/blob/main/docs/07_findings.md).
 

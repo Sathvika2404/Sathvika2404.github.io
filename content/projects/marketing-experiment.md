@@ -51,7 +51,7 @@ status_table:
 
 - **Spend sits where it converts worst:** the least efficient quarter of campaigns takes 39.4% of spend for 9.9% of attributed conversions, at 31× the cost per conversion of the best quarter.
 - **Frequency gets expensive:** cost per attributed user rises 5.6× from one impression to 21+.
-- **Last-touch credit undervalues slow conversions:** 87% of conversions within an hour of the click are credited to display, versus 26% of those after a week.
+- **Credit falls with time to convert:** 87% of conversions within an hour of the click are credited to display, versus 26% of those after a week.
 
 <figure class="shot" markdown="1">
 [![Dot-and-whisker chart of lift versus no e-mail with 95 percent confidence intervals for visit rate, conversion rate and spend; all intervals are above zero and the Mens e-mail is higher on every metric](/static/img/projects/marketing/ab_lift.png){ width="1600" loading="lazy" }](/static/img/projects/marketing/ab_lift.png "Open full size")

@@ -10,7 +10,7 @@ thumbnail: "static/img/projects/retention/01_executive_overview.jpg"
 question: "Who comes back, who leaves, and does a machine-learning model beat a simple RFM rule?"
 headline_finding: "Only 21% of new customers order again the next month. A leakage-safe churn model tied with the RFM score (AUC 0.769 vs 0.766)."
 summary: >-
-  Cohort, RFM and churn analysis of 1.07M real e-commerce transactions, with a time-based, leakage-safe model
+  Cohort, RFM and churn analysis of 1.07M real e-commerce transaction lines, with a time-based, leakage-safe model
   compared against simple baselines and a native Power BI report reconciled to SQL.
 kpis:
   - { label: "Month-1 retention", value: "21%", context: "18% still active in month 12" }

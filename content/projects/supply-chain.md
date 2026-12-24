@@ -10,7 +10,7 @@ question: "Why do 1 in 9 orders miss on-time-in-full, and why is so much cash ti
 headline_finding: "Nine of 227 items cause 98% of backorders and take 99.97% of procurement spend, yet their stock ledger doesn't reconcile."
 summary: >-
   A Snowflake-ready ELT pipeline (SQL Server → Parquet → DuckDB SQL, transpiled for Snowflake) and a native Power BI
-  operations report over 230K order lines and 237K stock movements, with 30 of 30 DAX measures reconciled to SQL.
+  operations report over 231K order lines and 237K stock movements, with 30 of 30 DAX measures reconciled to SQL.
 kpis:
   - { label: "OTIF rate", value: "88.9%", context: "66,057 customer orders" }
   - { label: "Open backorders", value: "3,080", context: "$5.35M, median age 393 days" }
@@ -39,7 +39,7 @@ status_table:
 
 Microsoft's WideWorldImporters is a **simulated** US wholesale distributor (Jan 2013 – May 2016). The findings describe the simulation; the methods, and reporting anomalies instead of cleaning them away, are the point.
 
-1. **OTIF is 88.9%, and every failure is a backorder.** First shipments are on time 99.98% of the time; 7,296 orders shipped split, and delivered backorders were late 99.9% of the time.
+1. **OTIF is 88.9%, and 99.8% of failures are backorders.** First shipments are on time 99.98% of the time; 7,296 of the 7,307 failed orders shipped split, and every delivered backorder arrived late.
 2. **Nine items cause 97.8% of backordered lines.** 3,080 backorders worth $5.35M are still open (median age 393 days), affecting 653 of 663 customers.
 3. **The same nine items take 99.97% of $946.7M procurement spend, and their stock ledger doesn't add up:** 139.4M units booked as received against 378.5K sold, yet 251 on hand. The other 218 items reconcile exactly.
 4. **Everything else is overstocked:** a median 15.7 years of supply; annualised turnover 0.04–0.06×.
