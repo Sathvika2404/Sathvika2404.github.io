@@ -1,0 +1,75 @@
+{
+ "spend_var": {
+  "type": "bar",
+  "title": "General Fund spending variance vs original budget",
+  "format": "pct",
+  "labels": [
+   "FY2019",
+   "FY2020",
+   "FY2021",
+   "FY2022",
+   "FY2023",
+   "FY2024",
+   "FY2025",
+   "FY2026"
+  ],
+  "series": [
+   {
+    "name": "Spending vs budget",
+    "values": [
+     0.02301,
+     0.039376,
+     0.018639,
+     0.029847,
+     -0.004211,
+     0.007031,
+     0.021922,
+     0.014931
+    ]
+   }
+  ]
+ },
+ "overtime": {
+  "type": "bar",
+  "title": "Overtime vs permanent salaries: variance to budget (USD)",
+  "format": "usd_m",
+  "labels": [
+   "FY2019",
+   "FY2020",
+   "FY2021",
+   "FY2022",
+   "FY2023",
+   "FY2024",
+   "FY2025",
+   "FY2026"
+  ],
+  "series": [
+   {
+    "name": "Overtime",
+    "values": [
+     13265147.42,
+     19470053.07,
+     41169808.62,
+     107464005.09,
+     93657001.54,
+     88780464.04,
+     91366408.76,
+     46510199.27
+    ]
+   },
+   {
+    "name": "Permanent salaries",
+    "values": [
+     -38742249.83,
+     -79533108.07,
+     -30637818.06,
+     -115862258.22,
+     -191543991.42,
+     -171007830.91,
+     -131746324.98,
+     -85040975.63
+    ]
+   }
+  ]
+ }
+}

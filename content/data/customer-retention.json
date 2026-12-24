@@ -1,0 +1,77 @@
+{
+ "curve": {
+  "type": "bar",
+  "title": "Share of a new cohort active N months after first order",
+  "format": "pct",
+  "labels": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "M6",
+   "M7",
+   "M8",
+   "M9",
+   "M10",
+   "M11",
+   "M12"
+  ],
+  "series": [
+   {
+    "name": "Retention",
+    "values": [
+     0.209739,
+     0.215198,
+     0.210859,
+     0.193711,
+     0.185732,
+     0.184483,
+     0.186427,
+     0.163904,
+     0.149677,
+     0.13475,
+     0.139715,
+     0.184307
+    ]
+   }
+  ]
+ },
+ "segments": {
+  "type": "hbar",
+  "title": "RFM segments: share of customers vs share of revenue (last 365 days)",
+  "format": "pct",
+  "labels": [
+   "Champions",
+   "Loyal",
+   "New or promising",
+   "At risk",
+   "Needs attention",
+   "Hibernating"
+  ],
+  "series": [
+   {
+    "name": "Customers",
+    "values": [
+     0.256747,
+     0.191739,
+     0.073222,
+     0.151373,
+     0.078385,
+     0.248533
+    ]
+   },
+   {
+    "name": "Revenue",
+    "values": [
+     0.683942,
+     0.142256,
+     0.01134,
+     0.100967,
+     0.015343,
+     0.046152
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "otif": {
+  "type": "bar",
+  "title": "OTIF rate by order year",
+  "format": "pct",
+  "labels": [
+   "2013",
+   "2014",
+   "2015",
+   "2016"
+  ],
+  "series": [
+   {
+    "name": "OTIF",
+    "values": [
+     0.896746,
+     0.889146,
+     0.884986,
+     0.884533
+    ]
+   }
+  ]
+ },
+ "concentration": {
+  "type": "hbar",
+  "title": "Share accounted for by the 9 ledger-exception items (of 227)",
+  "format": "pct",
+  "labels": [
+   "Backordered lines",
+   "Procurement spend",
+   "Sales revenue",
+   "Items"
+  ],
+  "series": [
+   {
+    "name": "9 exception items",
+    "values": [
+     0.978303,
+     0.999672,
+     0.027378,
+     0.039648
+    ]
+   }
+  ]
+ }
+}

@@ -4,9 +4,9 @@
 
 {% macro project_card(p, heading='h3') -%}
 <article class="card project-card">
-  <a class="card-thumb" href="/projects/{{ p.slug }}/" tabindex="-1" aria-hidden="true">
+  {% if p.thumbnail %}<a class="card-thumb" href="/projects/{{ p.slug }}/" tabindex="-1" aria-hidden="true">
     <img src="/{{ p.thumbnail }}" alt="" width="640" height="360" loading="lazy" decoding="async">
-  </a>
+  </a>{% endif %}
   <div class="card-body">
     <p class="eyebrow">{{ p.domain }}{% if p.status == 'review' %} · <span class="badge badge-pending">In review</span>{% endif %}</p>
     <{{ heading }} class="card-title"><a href="/projects/{{ p.slug }}/">{{ p.title }}</a></{{ heading }}>
