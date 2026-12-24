@@ -4,9 +4,9 @@ order: 1
 status: review          # review -> visible in preview only; set to "published" after approval
 title: "Retail Sales & Profitability Analytics"
 domain: "Retail · Profitability"
-tools: ["SQL", "DuckDB", "Python", "pandas", "Power BI data model", "DAX", "Power Query"]
+tools: ["SQL", "DuckDB", "Python", "pandas", "Power BI", "DAX", "Power Query"]
 repo: "https://github.com/Sathvika2404/retail-profitability-analytics"
-thumbnail: "static/img/projects/retail-profitability.svg"
+thumbnail: "static/img/projects/retail/01_executive_overview.jpg"
 og_image: "static/img/projects/retail-profitability-og.png"
 question: "Revenue fell two years in a row. Is it price, volume, product mix, discounting, stores or currency?"
 headline_finding: "Margin held at 56%. Product mix explained $1.88M of the $2.36M decline in 2025."
@@ -46,8 +46,8 @@ charts:
 status_table:
   - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "28 SQL checks (27 pass, 1 documented warning) · 9 independent pandas tests pass" }
-  - { stage: "Native Power BI report", state: todo, text: "Not built yet. Model spec, DAX library and wireframes are ready in the repository" }
-  - { stage: "Power BI reconciliation (DAX vs. SQL)", state: todo, text: "Waiting on the native report (36-check list prepared)" }
+  - { stage: "Native Power BI report", state: done, text: "7 pages, built as a Power BI Project and tested in Power BI Desktop" }
+  - { stage: "Power BI reconciliation (DAX vs. SQL)", state: done, text: "36 of 36 DAX measures match the validated SQL" }
   - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
 ---
 
@@ -164,16 +164,36 @@ These are **proposals to test**, not measured outcomes:
 
 ## Dashboard
 
-The charts on this page are an **interactive web preview built from the validated SQL outputs. They are not a Power BI report.**
+The native Power BI report has seven pages. It was built as a Power BI Project (TMDL model and PBIR report), then opened, refreshed and tested in Power BI Desktop. A script runs **36 reconciliation checks** as DAX queries against the live model, and every one matches the validated SQL. The screenshots below are from Power BI Desktop with the Year slicer on 2025.
 
-The repository contains an implementation kit for the native Power BI report (being built now):
+<figure class="shot" markdown="1">
+[![Power BI Executive Overview page: seven KPI cards (net sales $29.28M, down 7.5%, gross margin 56.0%), monthly net sales with a flat margin line, net sales by category and growth by store country](/static/img/projects/retail/01_executive_overview.jpg){ width="1298" height="744" loading="lazy" }](/static/img/projects/retail/01_executive_overview.jpg "Open full size")
+<figcaption>Executive Overview: revenue fell while margin held flat.</figcaption>
+</figure>
 
-- Power Query scripts and the model and relationship specification.
-- A DAX library: time intelligence, price-volume-mix measures using context transition, ABC classification, constant currency and store productivity.
-- A report theme and wireframes for 5 pages with drill-through and row-level security.
-- A **36-check reconciliation list** that compares DAX results with SQL.
+<figure class="shot" markdown="1">
+[![Power BI Profitability Drivers page: waterfall splitting the $2.36M decline into price, volume, mix, new and lost products, plus gross margin by discount band](/static/img/projects/retail/02_profitability_drivers.jpg){ width="1298" height="744" loading="lazy" }](/static/img/projects/retail/02_profitability_drivers.jpg "Open full size")
+<figcaption>Profitability Drivers: product mix explains $1.88M of the $2.36M decline.</figcaption>
+</figure>
 
-Screenshots of the native report will replace this note once it's built and reconciled.
+<figure class="shot" markdown="1">
+[![Power BI Products and Pareto page: top 50 products by gross profit with a cumulative share line, 638 class A products, and a product table with ABC classes](/static/img/projects/retail/03_products_pareto.jpg){ width="1298" height="744" loading="lazy" }](/static/img/projects/retail/03_products_pareto.jpg "Open full size")
+<figcaption>Products &amp; Pareto: 26% of products produce 80% of gross profit. Right-click a product to drill through to its detail page.</figcaption>
+</figure>
+
+<figure class="shot" markdown="1">
+[![Power BI Stores and Regions page: physical-store sales by country, a scatter of store size against annualised sales per square metre, and a store league table](/static/img/projects/retail/04_stores_regions.jpg){ width="1298" height="744" loading="lazy" }](/static/img/projects/retail/04_stores_regions.jpg "Open full size")
+<figcaption>Stores &amp; Regions: sales per m² falls with store size, so stores are compared within size bands.</figcaption>
+</figure>
+
+<figure class="shot" markdown="1">
+[![Power BI Currency page: reported versus constant-currency growth by year, and a 2025 table by sales currency](/static/img/projects/retail/05_currency.jpg){ width="1298" height="744" loading="lazy" }](/static/img/projects/retail/05_currency.jpg "Open full size")
+<figcaption>Currency: exchange rates explain only 0.3 points of the 2025 decline.</figcaption>
+</figure>
+
+What the report demonstrates: a star schema with a marked date table, 54 documented DAX measures (time intelligence, a price-volume-mix bridge using context transition, ABC classification, constant currency, space-weighted store productivity), synced slicers, a drill-through page and a hidden QA page.
+
+The interactive charts higher up this page are a lightweight web preview drawn from the same validated SQL outputs. They are not a Power BI report.
 
 ## Validation
 
@@ -186,4 +206,4 @@ Screenshots of the native report will replace this note once it's built and reco
 - **No returns**, so revenue is net of discounts but not of returns.
 - **Correlation only for discounts.**
 - **Analysis thresholds are judgement calls:** the PVM level and the underperformer rule are documented and easy to change.
-- **The native Power BI report hasn't been built or validated yet.**
+- **The Power BI report runs locally.** It isn't published to Power BI Service, which needs a work account.

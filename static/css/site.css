@@ -284,3 +284,8 @@ td:first-child, th:first-child { white-space: normal; }
   body { color: #000; background: #fff; }
 }
 @media (max-width: 520px) { .hero-meta span[aria-hidden] { display: none; } .hero-meta { flex-direction: column; } }
+
+/* Dashboard screenshots in case studies */
+.shot { margin: 1.75rem 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.shot figcaption { margin-top: .5rem; font-size: .9rem; color: var(--text-muted); }

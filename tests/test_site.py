@@ -149,7 +149,9 @@ def test_preview_is_not_indexable(sites):
 
 def test_web_preview_is_not_called_a_power_bi_report(sites):
     html = (sites["preview"] / "projects" / "retail-profitability" / "index.html").read_text(encoding="utf-8")
-    assert "not a Power BI report" in html
+    assert "not a Power BI report" in html  # the web charts are labelled as a preview
+    assert "36 reconciliation checks" in html
+    assert "01_executive_overview.jpg" in html
 
 
 def test_case_study_numbers_match_pipeline_results():

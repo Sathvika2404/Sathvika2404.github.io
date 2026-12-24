@@ -85,9 +85,9 @@ certifications:
 skills:
   - group: "BI & Visualization"
     items:
-      - { name: "Power BI", evidence: [] }   # link once the native report is built and reconciled
-      - { name: "DAX", evidence: [] }
-      - { name: "Power Query (M)", evidence: [] }
+      - { name: "Power BI", evidence: [retail-profitability] }
+      - { name: "DAX", evidence: [retail-profitability] }
+      - { name: "Power Query (M)", evidence: [retail-profitability] }
       - { name: "Tableau", evidence: [] }
       - { name: "Excel", evidence: [] }
   - group: "Data & Programming"
