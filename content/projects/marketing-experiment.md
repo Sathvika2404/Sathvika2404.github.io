@@ -1,7 +1,7 @@
 ---
 slug: marketing-experiment
 order: 5
-status: review
+status: published
 title: "Marketing Campaign & A/B Testing Analytics"
 domain: "Marketing · Experimentation"
 tools: ["Python", "SciPy", "Statistics", "DuckDB", "SQL", "Tableau"]

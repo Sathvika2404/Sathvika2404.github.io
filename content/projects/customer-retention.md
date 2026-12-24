@@ -1,7 +1,7 @@
 ---
 slug: customer-retention
 order: 3
-status: review
+status: published
 title: "Customer Retention & Churn Analytics"
 domain: "E-commerce · Customer analytics"
 tools: ["SQL", "DuckDB", "Python", "scikit-learn", "SciPy", "Power BI", "DAX"]

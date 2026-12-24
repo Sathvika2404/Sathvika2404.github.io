@@ -1,7 +1,7 @@
 ---
 slug: supply-chain
 order: 4
-status: review
+status: published
 title: "Supply Chain & Procurement Analytics"
 domain: "Wholesale distribution · Operations"
 tools: ["SQL Server", "Python", "DuckDB", "Snowflake SQL", "ELT", "Power BI", "DAX"]

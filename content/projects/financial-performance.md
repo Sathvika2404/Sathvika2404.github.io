@@ -1,7 +1,7 @@
 ---
 slug: financial-performance
 order: 2
-status: review
+status: published
 title: "Financial Performance Analytics"
 domain: "Public finance · FP&A"
 tools: ["SQL", "DuckDB", "Excel 2019", "Power Query", "PivotTables", "Power BI", "DAX", "Python"]

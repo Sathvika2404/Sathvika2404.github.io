@@ -1,7 +1,7 @@
 ---
 slug: retail-profitability
 order: 1
-status: review          # review -> visible in preview only; set to "published" after approval
+status: published
 title: "Retail Sales & Profitability Analytics"
 domain: "Retail · Profitability"
 tools: ["SQL", "DuckDB", "Python", "pandas", "Power BI", "DAX", "Power Query"]
