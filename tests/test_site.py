@@ -136,7 +136,9 @@ def test_release_excludes_pending_and_unapproved(sites):
     assert "Preview build" not in text
     assert "500+" not in text, "unconfirmed internship metric leaked into release"
     assert "linkedin.com/in/" not in text, "LinkedIn URL is pending confirmation"
-    assert not (site / "projects" / "retail-profitability").exists(), "case study is not approved yet"
+    for md in (ROOT / "content" / "projects").glob("*.md"):
+        published = any(l.strip() == "status: published" for l in md.read_text(encoding="utf-8").splitlines()[:15])
+        assert (site / "projects" / md.stem).exists() == published, f"{md.stem}: release must contain exactly the published case studies"
     assert 'name="robots" content="noindex"' not in text
     assert "Disallow: /" not in (site / "robots.txt").read_text()
 
