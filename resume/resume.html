@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sathvika Bolishetty — Resume</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 9.3pt; line-height: 1.27; color: #111; margin: 0; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: .3px; color: #0b2545; }
+  .headline { font-size: 10.5pt; font-weight: 600; margin: 1px 0 2px; color: #0b2545; }
+  .contact { font-size: 9pt; margin: 0 0 6px; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 { font-size: 10.2pt; text-transform: uppercase; letter-spacing: .8px; color: #0b2545; border-bottom: 1.2px solid #0b2545; margin: 6px 0 3px; padding-bottom: 1px; }
+  p { margin: 0 0 3px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; }
+  .role { font-weight: 700; }
+  .meta { font-style: italic; white-space: nowrap; }
+  ul { margin: 1px 0 4px 15px; padding: 0; }
+  li { margin: 0 0 1.5px; }
+  .proj { margin-top: 3px; }
+  .proj .tools { font-weight: 400; font-style: italic; }
+  .proj a { color: #0b2545; font-weight: 400; font-size: 8.6pt; text-decoration: none; }
+  .skills p { margin: 0 0 2px; }
+  b { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Sathvika Bolishetty</h1>
+<p class="headline">Data Analyst | Business Intelligence | Power BI</p>
+<p class="contact">Milwaukee, WI · Open to relocation · <!--PHONE-->sathvikabolishetty@gmail.com · <a href="https://www.linkedin.com/in/sathvikab12">linkedin.com/in/sathvikab12</a> · <a href="https://sathvika2404.github.io">sathvika2404.github.io</a> · <a href="https://github.com/Sathvika2404">github.com/Sathvika2404</a></p>
+
+<h2>Summary</h2>
+<p>Data Analyst with hands-on experience validating and reconciling restaurant-operations sales data, identifying data-quality issues and supporting actual-vs.-forecast analysis. M.S. in Information Technology Management. Portfolio of five end-to-end analytics projects in SQL, Power BI (DAX, Power Query), Python, Excel and Tableau, each with documented data models, validation checks and business recommendations.</p>
+
+<h2>Professional Experience</h2>
+<div class="row"><span><span class="role">Data Analyst Intern — Restaurant Operations</span>, University of Wisconsin–Milwaukee, Milwaukee, WI</span><span class="meta">Feb 2026 – Dec 2026</span></div>
+<ul>
+  <li>Validated 500+ daily sales transaction records across 7 restaurant operations, extracting prior-day data from Oracle EMC and maintaining matching records in Food Service Suite (FSS).</li>
+  <li>Ran daily data-quality checks to detect missing values, outdated records and gaps for newly introduced menu items; investigated discrepancies and escalated unresolved exceptions to the team lead.</li>
+  <li>Reconciled sales data between Oracle EMC and FSS to verify completeness and accuracy before downstream review by the IT Business Analyst team.</li>
+  <li>Compared actual daily sales with forecasted values and maintained validated historical sales data used for future forecasting.</li>
+</ul>
+
+<h2>Analytics Projects</h2>
+<div class="proj row"><span><b>Retail Sales &amp; Profitability Analytics</b> <span class="tools">| SQL, Power BI, DAX, Power Query</span></span><a href="https://github.com/Sathvika2404/retail-profitability-analytics">GitHub ↗</a></div>
+<ul>
+  <li>Built a star schema over 224K multi-currency order lines and decomposed a 7.5% revenue decline with a price-volume-mix bridge, attributing $1.88M of the $2.36M change to product mix.</li>
+  <li>Developed a 5-page Power BI report with DAX time intelligence and drill-through, reconciled to SQL across 36 KPI checks; automated 28 data-quality checks.</li>
+</ul>
+<div class="proj row"><span><b>Financial Performance Analytics</b> <span class="tools">| SQL, Excel, Power Query, Power BI</span></span><a href="https://github.com/Sathvika2404/financial-performance-analytics">GitHub ↗</a></div>
+<ul>
+  <li>Modeled budget vs. actuals from 445K public budget and spending records; found overtime exceeded budget in all 8 years ($501.7M) while permanent salaries ran $844.1M under.</li>
+  <li>Delivered an Excel workbook (Power Query, SUMIFS/INDEX-MATCH dashboard, PivotTables with slicers) and a Power BI report, both reconciled to SQL.</li>
+</ul>
+<div class="proj row"><span><b>Customer Retention &amp; Churn Analytics</b> <span class="tools">| SQL, Python, scikit-learn, Power BI</span></span><a href="https://github.com/Sathvika2404/customer-retention-analytics">GitHub ↗</a></div>
+<ul>
+  <li>Built cohort retention and RFM segmentation on 1.07M e-commerce transaction lines: 21% month-1 retention; top 10% of customers drive 63% of revenue.</li>
+  <li>Developed a leakage-safe churn model with time-based validation; showed it matched an RFM baseline (AUC 0.77) and recommended the simpler approach.</li>
+</ul>
+<div class="proj row"><span><b>Supply Chain &amp; Procurement Analytics</b> <span class="tools">| SQL, ETL, Snowflake SQL, Power BI</span></span><a href="https://github.com/Sathvika2404/supply-chain-analytics">GitHub ↗</a></div>
+<ul>
+  <li>Built a Snowflake-ready ELT pipeline (SQL Server → Parquet → DuckDB) and a Power BI operations dashboard with 53 DAX measures tracking OTIF, backorders and inventory turnover.</li>
+  <li>Found 9 of 227 items drove 98% of backorders and 99.97% of procurement spend while their stock ledger failed to reconcile.</li>
+</ul>
+<div class="proj row"><span><b>Marketing Campaign &amp; A/B Testing Analytics</b> <span class="tools">| Python, Statistics, SQL, Tableau</span></span><a href="https://github.com/Sathvika2404/marketing-experiment-analytics">GitHub ↗</a></div>
+<ul>
+  <li>Analyzed a randomized e-mail test (64K customers) with confidence intervals and Holm correction; one campaign doubled conversion (0.57% → 1.25%).</li>
+  <li>Modeled 16.5M ad impressions in SQL and found the least efficient quarter of campaigns used 39% of spend for 10% of attributed conversions.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span><b>Master of Science in Information Technology Management</b>, University of Wisconsin–Milwaukee</span><span class="meta">Dec 2025</span></div>
+<p>Certificate in Data Analytics, University of Wisconsin–Milwaukee</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>BI &amp; Visualization:</b> Power BI (DAX, Power Query, data modeling), Tableau, Excel (PivotTables, Power Query, SUMIFS)</p>
+  <p><b>Data &amp; Programming:</b> SQL (CTEs, window functions), Python (pandas, NumPy, SciPy, scikit-learn), DuckDB, Snowflake-compatible SQL</p>
+  <p><b>Analytics:</b> Data validation &amp; reconciliation, data quality, star schema modeling, KPI definition, variance &amp; forecast analysis, A/B testing, cohort &amp; RFM analysis, predictive modeling</p>
+  <p><b>Systems:</b> Oracle EMC, Food Service Suite (FSS)</p>
+</div>
+</body>
+</html>

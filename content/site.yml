@@ -23,13 +23,12 @@ person:
 
 links:
   - { label: "Email", kind: email, url: "mailto:sathvikabolishetty@gmail.com", text: "sathvikabolishetty@gmail.com", status: confirmed }
-  - { label: "LinkedIn", kind: linkedin, url: "https://www.linkedin.com/in/sathvikab12", text: "linkedin.com/in/sathvikab12", status: pending, note: "Confirm which LinkedIn URL is current" }
+  - { label: "LinkedIn", kind: linkedin, url: "https://www.linkedin.com/in/sathvikab12", text: "linkedin.com/in/sathvikab12", status: confirmed }
   - { label: "GitHub", kind: github, url: "https://github.com/Sathvika2404", text: "github.com/Sathvika2404", status: confirmed }
 
 resume:
   public_pdf: "assets/resume/Sathvika-Bolishetty-Resume.pdf"
-  status: pending          # generated in Phase 4, after review
-  note: "Public resume PDF (no phone number) is generated in Phase 4"
+  status: confirmed
 
 about:
   - >-
@@ -54,21 +53,13 @@ experience:
     status: confirmed
     bullets:
       - text: "Validated 500+ daily sales transaction records across 7 restaurant operations, extracting prior-day data from Oracle EMC and maintaining matching records in Food Service Suite (FSS)."
-        status: pending
-        note: "500+ records / 7 operations claims awaiting confirmation"
+        status: confirmed
       - text: "Ran daily data-quality checks to detect missing values, outdated records and gaps for newly introduced menu items; investigated discrepancies and escalated unresolved exceptions to the team lead."
         status: confirmed
       - text: "Reconciled sales data between Oracle EMC and FSS to verify completeness and accuracy before downstream review by the IT Business Analyst team."
         status: confirmed
       - text: "Performed actual-vs.-forecast sales variance analysis and maintained validated historical sales data used for future forecasting."
         status: confirmed
-  - title: "Junior Analyst"
-    org: "Elewayte"
-    location: "Hyderabad, India"
-    dates: "March 2023 – May 2023"
-    status: confirmed
-    bullets: []          # responsibilities pending confirmation (see resume-review.md)
-    pending_note: "Responsibilities pending confirmation"
 
 education:
   - degree: "Master of Science in Information Technology Management"
@@ -85,23 +76,24 @@ certifications:
 skills:
   - group: "BI & Visualization"
     items:
-      - { name: "Power BI", evidence: [retail-profitability] }
-      - { name: "DAX", evidence: [retail-profitability] }
-      - { name: "Power Query (M)", evidence: [retail-profitability] }
+      - { name: "Power BI", evidence: [retail-profitability, financial-performance, customer-retention, supply-chain] }
+      - { name: "DAX", evidence: [retail-profitability, financial-performance, customer-retention, supply-chain] }
+      - { name: "Power Query (M)", evidence: [retail-profitability, financial-performance] }
       - { name: "Tableau", evidence: [] }
-      - { name: "Excel", evidence: [] }
+      - { name: "Excel (Power Query, PivotTables, SUMIFS)", evidence: [financial-performance] }
   - group: "Data & Programming"
     items:
-      - { name: "SQL (CTEs, window functions)", evidence: [retail-profitability] }
-      - { name: "Python (pandas)", evidence: [retail-profitability] }
-      - { name: "DuckDB", evidence: [retail-profitability] }
+      - { name: "SQL (CTEs, window functions)", evidence: [retail-profitability, supply-chain, marketing-experiment] }
+      - { name: "Python (pandas, SciPy, scikit-learn)", evidence: [customer-retention, marketing-experiment] }
+      - { name: "DuckDB / Snowflake-compatible SQL", evidence: [retail-profitability, supply-chain] }
   - group: "Analytics"
     items:
       - { name: "Dimensional modeling (star schema)", evidence: [retail-profitability] }
       - { name: "Data validation & reconciliation", evidence: [retail-profitability] }
       - { name: "KPI definition", evidence: [retail-profitability] }
-      - { name: "Forecast-vs-actual analysis", evidence: [] }
-      - { name: "Exploratory data analysis", evidence: [] }
+      - { name: "Budget / forecast-vs-actual variance", evidence: [financial-performance] }
+      - { name: "A/B testing & hypothesis tests", evidence: [marketing-experiment] }
+      - { name: "Cohort, RFM & churn modeling", evidence: [customer-retention] }
   - group: "Systems used professionally"
     items:
       - { name: "Oracle EMC", evidence: [] }
