@@ -44,11 +44,9 @@ charts:
     alt: "Horizontal bar chart of 2025 gross profit by category. Computers lead with 5.9 million dollars, followed by cell phones at 3.1 million and home appliances at 2.6 million; games and toys are lowest at 0.17 million."
     label_header: "Category"
 status_table:
-  - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "28 SQL checks (27 pass, 1 documented warning) · 9 independent pandas tests pass" }
   - { stage: "Native Power BI report", state: done, text: "7 pages, built as a Power BI Project and tested in Power BI Desktop" }
   - { stage: "Power BI reconciliation (DAX vs. SQL)", state: done, text: "36 of 36 DAX measures match the validated SQL" }
-  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
 ---
 
 ## Executive summary

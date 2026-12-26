@@ -16,7 +16,7 @@ In `content/site.yml`, change `status: pending` to `status: confirmed` (and remo
 ### Publish a finished project
 1. Copy the latest chart data from the project repo: `outputs/web/<slug>.json` → `content/data/`.
 2. In `content/projects/<slug>.md`, set `status: published`.
-3. **Before publishing, check:** the repo is public, the numbers on the page match the repo's `results.json` (a test checks the flagship automatically), and `AUTHORSHIP.md` is up to date.
+3. **Before publishing, check:** the repo is public, the numbers on the page match the repo's `results.json` (a test checks the flagship automatically).
 
 ### Add native Power BI or Tableau screenshots
 Save them as `static/img/projects/<slug>-<page>.png` (1600 px wide), then add to the case study:

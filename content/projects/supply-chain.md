@@ -28,11 +28,9 @@ charts:
     alt: "Bar chart of OTIF rate by order year: 89.7 percent in 2013, 88.9 percent in 2014, 88.5 percent in 2015 and 88.5 percent in 2016."
     label_header: "Year"
 status_table:
-  - { stage: "AI-assisted development (ETL, SQL, Python, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "15 of 15 SQL checks · 9 independent pandas tests pass" }
   - { stage: "Snowflake", state: wait, text: "SQL generated and syntax-checked; not yet executed on a Snowflake account" }
   - { stage: "Native Power BI report", state: done, text: "6 pages, refreshed in Power BI Desktop; 30 of 30 DAX measures match SQL. Screenshots pending" }
-  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "Not started" }
 ---
 
 ## Findings

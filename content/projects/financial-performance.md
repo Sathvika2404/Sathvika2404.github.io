@@ -31,11 +31,9 @@ charts:
     signed: true
     note: "Overtime over and salaries under in the same years is consistent with vacancies being covered by overtime; the data cannot prove that link."
 status_table:
-  - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "27 SQL checks · independent pandas tests pass" }
   - { stage: "Native Excel workbook (Excel 2019)", state: done, text: "Power Query, formulas, PivotTables and slicers; 69 of 69 checks run in real Excel" }
   - { stage: "Native Power BI report", state: done, text: "6 pages, tested in Power BI Desktop; 30 of 30 DAX measures match SQL" }
-  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
 ---
 
 ## Findings

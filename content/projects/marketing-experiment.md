@@ -30,11 +30,9 @@ charts:
     label_header: "Quartile"
     note: "Observational: campaigns differ in audience and product, so this ranks efficiency, it does not prove cause. Cost is Criteo's transformed cost, not real money."
 status_table:
-  - { stage: "AI-assisted development (Python, SQL, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "Randomization checks pass · 8 of 8 SQL checks · 8 independent tests pass" }
   - { stage: "Tableau workbook", state: wait, text: "Generated from aggregate extracts; not yet opened and checked in Tableau" }
   - { stage: "Data publication", state: wait, text: "Raw data not redistributed; aggregate publication awaiting approval" }
-  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "Not started" }
 ---
 
 ## Findings

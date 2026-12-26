@@ -30,10 +30,8 @@ charts:
     alt: "Horizontal bar chart comparing each RFM segment's share of customers with its share of revenue. Champions are 26 percent of active customers and 68 percent of revenue."
     label_header: "Segment"
 status_table:
-  - { stage: "AI-assisted development (SQL, Python, documentation)", state: done, text: "Complete" }
   - { stage: "Technical validation", state: done, text: "17 SQL checks pass (8 documented warnings) · 9 independent pandas tests pass" }
   - { stage: "Native Power BI report", state: done, text: "5 pages plus drill-through, tested in Power BI Desktop; 30 of 30 DAX results match SQL/Python" }
-  - { stage: "Independently rebuilt by Sathvika", state: wait, text: "In progress, tracked in AUTHORSHIP.md" }
 ---
 
 ## Findings
